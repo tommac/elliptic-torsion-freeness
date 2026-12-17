@@ -1,0 +1,845 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[hmargin=.95in,vmargin=.88in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\LL}{\mathfrak l}
+\newcommand{\BCH}{\operatorname{BCH}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\emergencystretch=1.8em
+\title[Freeness over all elliptic torsion fields]{Mordell--Weil groups over the compositum of all elliptic torsion fields}
+\author{Tom Maciejewski}
+\date{}
+\hypersetup{pdfauthor={Tom Maciejewski},pdftitle={Mordell-Weil groups over the compositum of all elliptic torsion fields}}
+\begin{document}
+\AddToHookNext{shipout/foreground}{%
+  \put(306,-71){\makebox[0pt][c]{\href{https://certxiv.org/abs/certxiv:2612.00120v1}{%
+    \normalfont\bfseries\normalsize Published in certXiv.org\enspace
+    \normalfont\normalsize certxiv:2612.00120v1}}}}
+\begin{abstract}
+Let $F/k$ be a Galois extension of a number field with finite
+residue degree at infinitely many finite places. Adjoin to $F$ its
+maximal abelian extension, all radicals of elements of $F$ and all torsion points of every elliptic
+curve over $F$. We prove that the points of any abelian variety
+over any intermediate field above $k$ form a free abelian group
+modulo torsion. We also obtain an adelic Kummer bound for a
+Zariski-dense cyclic group. The main step rules out specific additive
+quotients in an infinite product of elliptic representations.
+A two-generator algebra handles unbounded division at a single
+prime, including $2$.
+\end{abstract}
+\maketitle
+
+
+\section{The field and the problem}
+Inside a fixed algebraic closure of a number field $k$, put
+\[
+ \cT(F)=F\big(E[n]: E/F\ \text{elliptic},\ n\ge1\big)
+ \qquad(k\subseteq F\subseteq\overline{k}).
+\]
+Here adjoining $E[n]$ means adjoining the coordinates of all
+$n$-torsion points. Write $k^{(d)}$ for the compositum of all
+extensions of $k$ of degree at most $d$ in the chosen closure. Put
+\[
+ F^{\rm Kum}=F\bigl(x:x^m\in F^\times\text{ for some }m\ge1\bigr),
+ \qquad U(F)=F^{\rm ab}F^{\rm Kum}\cT(F),
+\]
+where $F^{\rm ab}$ is the maximal abelian extension of $F$. For an abelian group $M$ write
+$M_{\rm tf}=M/M_{\tor}$.
+
+\begin{theorem}\label{main}
+Suppose $F/k$ is Galois and the residue field extension in $F/k$
+is finite at infinitely many finite places of $k$. Let $L/U(F)$ be
+Galois of finite exponent, allowing $L=U(F)$. For any intermediate
+field $k\subseteq D\subseteq L$ and any abelian variety $A/D$,
+the group $A(D)_{\rm tf}$ is free abelian.
+\end{theorem}
+
+The residue degree may vary with the place, and no ramification
+bound is imposed. In particular this covers every Galois extension
+$F/k$ of finite exponent. Indeed the residue Galois group is
+procyclic and is a quotient of a decomposition group, so a bound
+on the exponent bounds its order. Recall that a group has finite
+exponent if one positive integer annihilates every element by
+exponentiation.
+
+The case $F=k$ already involves infinitely many independent choices
+of elliptic curve. In particular, for an elliptic curve $E/k$,
+\[
+ E(\cT(k))\simeq (\Q/\Z)^2\oplus\bigoplus_{j=1}^{\infty}\Z .
+\]
+Indeed the torsion is divisible, and the infinite rank follows by
+taking quadratic twists as detailed below. The theorem also applies
+when $F$ is the compositum of all extensions of $k$ of degree at
+most a fixed $d$, since the Galois group then has exponent dividing
+$d!$. Every finite extension of $\cT(F)$ is contained in an extension
+$L$ as above by taking its compositum with $U(F)$ and then its normal
+closure over $U(F)$.
+
+The local hypothesis also admits examples of unbounded exponent.
+Over $\Q$ construct cyclic fields $B_j$ of increasing prime degrees
+$\ell_j$ and distinct primes $v_j$ recursively. Having selected the
+earlier primes, choose a fresh prime $q_j$ splitting completely in
+$\Q(\mu_{\ell_j},v_i^{1/\ell_j}:i<j)$ by Chebotarev. Use the
+degree-$\ell_j$ subfield of $\Q(\mu_{q_j})$ for $B_j$. The earlier
+$v_i$ split there since they are $\ell_j$th powers modulo $q_j$.
+Choose $v_j$ splitting completely in $B_1\cdots B_j$. Thus every
+$v_j$ splits completely in the infinite compositum, whose Galois
+group has quotients of unbounded prime order.
+
+\subsection*{Earlier results and the issue with the infinite compositum}
+For a fixed abelian variety $B/k$, freeness modulo torsion over
+$k(B_{\tor})$ is due to Larsen \cite[Thm.~3.1 and Cor.~3.5]{Larsen}.
+See also Bays, Hart and Pillay \cite[Lemma~A.7]{BHP} and Im and
+Larsen \cite[Props.~2.1--2.3]{IL}. A finite collection of torsion
+fields can be handled by taking a product of abelian varieties.
+Freeness does not pass automatically to an ascending union, as
+$\Z[1/p]=\bigcup_{j\ge0}p^{-j}\Z$ illustrates.
+Theorem~\ref{main} allows both unbounded torsion levels at each
+prime and arbitrarily many auxiliary curves. The field itself
+cannot be put inside the torsion field of a single abelian variety
+over $k$ by Proposition~\ref{strict}.
+Im and Larsen \cite[Thm.~1.1]{IL} study fields generated by
+elements of bounded degree. Ozeki and Taguchi \cite[Thm.~3.3]{OT}
+prove high Kummer-faithfulness for torsion fields with finite
+cutoffs at each prime. Asayama and Taguchi \cite[Thm.~1.2 and
+Prop.~1.3]{AT} also adjoin division points of rational points.
+They prove high Kummer-faithfulness but show that freeness modulo
+torsion fails for a positive-rank variety within the dimension bound
+when infinitely many primes have positive cutoffs. Here the elliptic
+generators run through all torsion levels without prescribing
+divisions of nontorsion points.
+Lombardo and Szamuely \cite[Thm.~1.1]{LS} prove finite torsion over
+the maximal radical extension of a number field. Adjoining elliptic
+torsion deliberately allows infinite torsion here.
+The distinction
+between torsion and divisions of nontorsion points matters. Our
+field contains all roots of unity, so freeness modulo torsion here
+does not give Kummer-faithfulness in the usual sense.
+
+\begin{proposition}\label{strict}
+There is no abelian variety $B/k$ with $\cT(k)\subseteq k(B_{\tor})$.
+\end{proposition}
+\begin{proof}
+Checcoli and Dill \cite[Thm.~1]{CD} would give one finite extension
+$M/k$ such that all Galois subextensions of exponent at most six
+in $\cT(k)$ lie in $M^{\rm ab}$. Choose two finite places $v,w$ of
+$k$ of residue characteristic greater than three unramified in $M$.
+By the Chinese remainder theorem choose a monic cubic $f$ Eisenstein
+at $v$ and congruent modulo $w^2$ to $X^3-X^2+\pi_w$, with
+$v_w(\pi_w)=1$. The discriminant has valuation one at $w$, since
+it is $4\pi_w\bmod w^2$. Both properties persist over $M$.
+The splitting field over $k$ lies in $\cT(k)$ by the $2$-torsion
+of $y^2=f(x)$ and has exponent dividing six, yet after adjoining
+$M$ its Galois group over $M$ is $S_3$.
+\end{proof}
+
+\subsection*{Strategy}
+We separate the Frobenius eigenvalues on $A$ from the ratios of
+Frobenius eigenvalues on the auxiliary elliptic curves.
+At large primes this is a residual argument. At a fixed small
+prime one must address the entire infinite product at once.
+For this we use two conjugate matrices with a common trace,
+a power series parameter and a congruence calculation valid at $2$.
+For context, Pink \cite{Pink} develops a Lie theory for pro-$p$
+subgroups of $\SL_2$ for odd $p$. We prove the particular generation
+statement needed here directly. The final Kummer step uses the
+fixed-variety result of Larsen. No assertion of priority is intended.
+
+\section{The universal pair}
+Fix a prime $p$, put $R=\Z_p[[s]]$ with its $(p,s)$-adic topology,
+and take $a\in1+p^3\Z_p$, $x=a^2-1$. Use the $R$-algebra
+\[
+ \A=R\langle X,Y\rangle/(X^2-x,\ Y^2-x,\ YX+XY-s).
+\]
+It is free on $1,X,Y,XY$. Indeed reduction by these three rules
+terminates, and the two mixed overlaps $YX^2,Y^2X$ reduce to
+$xY,xX$ in either order. The pure overlaps are immediate. The
+anti-involution $\overline X=-X$, $\overline Y=-Y$ makes
+$\tr z=z+\overline z$ and $n(z)=z\overline z$ scalar. This follows
+on writing $z=u+vX+wY+bXY$ and using $(XY)^2=sXY-x^2$.
+In particular $n$ is multiplicative. Write
+\[
+ D=2XY-s,\qquad \LL=\ker\tr=RX+RY+RD .
+\]
+For $p=2$, the equation $2u+sb=0$ forces $b\in2R$ since $s$ is
+regular modulo $2$. Thus the displayed basis works also at $2$,
+and reduction embeds $\LL/p\LL$ into $\A/p\A$ by saturation. In
+characteristic two the image of $D$ is the scalar $s$.
+
+Put $A=a+X$, $B=a+Y$, and
+$\Gamma=\overline{\langle A,B\rangle}\subseteq\{z:n(z)=1\}$. For
+$k\ge2$ let
+\[
+ U_k=(1+p^k\A)\cap\ker n=\exp(p^k\LL).
+\]
+Indeed the exponential and logarithm converge mutually inversely
+here, and the involution interchanges inverses and negatives under
+$\log$. All closures use the compact topology. Convergence of the
+power series is uniform by the stronger $p$-adic estimates.
+The subgroups $U_k$ need not be open in the compact topology, but
+they are closed and eventually lie in each neighborhood of $1$.
+
+\begin{theorem}\label{principal}
+For every prime $p$, one has $U_4\subseteq\Gamma$.
+\end{theorem}
+\begin{proof}
+Write $M_k$ for the image of $\Gamma\cap U_k$ in
+$U_k/U_{k+1}=\LL/p\LL$, using $1+p^k z\mapsto z\bmod p$.
+It is a closed $\F_p$-linear space stable under conjugation by
+$A,B$. These images satisfy $M_k\subseteq M_{k+1}$ by taking
+$p$-th powers. Also $[M_i,M_j]\subseteq M_{i+j}$ by the leading
+term of the group commutator. Since $a\equiv1$ and $X^2=Y^2=0$
+modulo $p^3$, the binomial formula gives
+$A^{p^2}\equiv1+p^2 X\bmod p^3$ and similarly for $B$.
+Thus $X,Y\in M_2$.
+
+For odd $p$ the operator $(\Ad A-\Ad A^{-1})/2$ is $\ad X$ modulo
+$p$, and similarly for $B$. The identities
+\[
+ [X,Y]=D,\qquad [X,D]=4xY-2sX,\qquad [Y,D]=2sY-4xX
+\]
+therefore give $s^jX,s^jY,s^jD\in M_2$ by induction for $j\ge0$.
+Closedness gives all power series multiples.
+
+For $p=2$, work first modulo the central summand $\F_2[[s]]D$.
+The formulas in $\A/2\A$ are
+\[
+  (\Ad A-1)Y=sX+D,\qquad (\Ad B-1)X=sY+D.
+\]
+Both operators kill $D$ and commute with multiplication by $s$.
+Consequently the projection of $M_2$ onto the $X,Y$ coordinates
+contains every monomial in each coordinate, hence the entire
+two-coordinate space by compactness. Bracketing lifts of $f(s)X$
+with $Y$ gives $f(s)D\in M_4$ for all $f\in\F_2[[s]]$. Since
+$M_2\subseteq M_4$, this proves $M_4=\LL/p\LL$ as well.
+
+Thus every successive grade from $4$ onwards is full. Multiplying
+successive corrections and using closedness gives $U_4\subseteq
+\Gamma$.
+\end{proof}
+
+\section{An obstruction to affine images}\label{sec:affine}
+
+Set $P_a(t)=(t-1)(t^2-(4a^2-2)t+1)$. In the algebra above,
+\begin{equation}\label{adjoint}
+                       P_a(\Ad A)=0.
+\end{equation}
+In fact, left and right multiplication $L_X,R_X$ by $X$ commute
+and have square $x$. For $S=(a+L_X)(a-R_X)=\Ad A$,
+\[
+ S+S^{-1}-(4a^2-2)=-2(x+L_X R_X),\qquad
+ (S-1)(x+L_X R_X)=0.
+\]
+This works also when $x=0$.
+
+\begin{lemma}\label{aff}
+Let $V$ be a finite-dimensional $\Q_p$-space, $F_0\in\GL(V)$
+congruent to the identity modulo $p^4$ in a lattice. Suppose that
+$P_a(F_0)$ is invertible and no eigenvalue of $F_0$ is a root of
+unity. If a continuous homomorphism from $\Gamma$ to the affine
+group of $V$ sends
+\[
+       A\longmapsto(0,F_0),\qquad
+       B\longmapsto((1-F_0)v,F_0),
+\]
+then $v=0$. Here $(t,F_0)$ acts by $w\mapsto F_0w+t$.
+\end{lemma}
+\begin{proof}
+Enlarge the lattice by a scalar so that it contains $v$.
+In block matrices the entire image is then congruent to $1$
+modulo $p^4$. For the given map $\phi$ define
+$d(Z)=\log\phi(\exp Z)$ on $p^4\LL$ using
+Theorem~\ref{principal}. It is homogeneous over $\Z_p$ by taking
+powers and limits. It is additive as well. Indeed
+\[
+ p^{-j}\log\big(\exp(p^j Z)\exp(p^j W)\big)\longrightarrow Z+W
+\]
+for $Z,W\in p^4\LL$. These arguments belong to $p^4\LL$, since
+the product belongs to $U_{4+j}$. The convergence follows by
+retaining the linear terms in the power series, with the remainder
+before division in $p^{2j+6}\A$. Apply continuity and homogeneity of
+$d$ and use the identical limit on the target matrices. Equivariance
+now yields $P_a(\Ad\phi(A))d=0$ by \eqref{adjoint}.
+
+By the starting congruence in the proof of Theorem~\ref{principal},
+both $A^{p^4}$ and $B^{p^4}$ lie in $U_4$. The image of
+$B^{p^4}A^{-p^4}$ is a pure translation by $(1-F_0^{p^4})v$.
+Its matrix logarithm has just this translation column. Conjugation
+by $\phi(A)$ acts on the column by $F_0$, so
+$P_a(F_0)(1-F_0^{p^4})v=0$. Both factors are invertible.
+\end{proof}
+
+\begin{proposition}\label{block}
+Let $H$ be a closed subgroup of $\prod_{i\in I}\GL_2(\Z_p)$
+normalized by $\sigma=(\sigma_i)_i$. Assume that
+$\sigma_i\equiv1\bmod p^4$ and $\det\sigma_i=\delta^2$ for one
+$\delta\in1+p^4\Z_p$. Assume the values
+$a_i=\tr(\delta^{-1}\sigma_i)/2$ form a finite set.
+Let $F_0$ satisfy the hypotheses of Lemma~\ref{aff} for every $a_i$.
+Every continuous homomorphism $f:H\to(V,+)$ with
+$f(\sigma h\sigma^{-1})=F_0 f(h)$ is zero.
+\end{proposition}
+\begin{proof}
+Order the finitely many trace values. Let $H_j$ consist of the
+elements trivial on the first $j$ blocks, so $H_0=H$ and the last
+group is trivial. If $f$ is nonzero, choose $j$ with $f(H_j)=0$
+and $v=f(h)\ne0$ for some $h\in H_{j-1}$. On $H_{j-1}$ the map
+$f$ factors continuously through the $j$-th projection by compactness.
+Call the common value on this block $a$. Put $\tau=h\sigma h^{-1}$.
+
+Use the universal pair with this $a\in1+p^3\Z_p$.
+For each index in the block evaluate
+\[
+ X\mapsto X_i=\delta^{-1}\sigma_i-aI,\quad
+ Y\mapsto Y_i=\delta^{-1}\tau_i-aI,\quad
+ s\mapsto\tr(X_iY_i).
+\]
+Cayley--Hamilton and its polarization give the defining relations.
+These evaluations are continuous since $X_i,Y_i\in p^3 M_2(\Z_p)$ and $\tr(X_iY_i)\in p^6\Z_p$.
+
+Let $\widetilde\Gamma$ be the closed subgroup of $\Gamma\times\Z_p$
+generated by $(A,1),(B,1)$. We claim it maps continuously to
+the affine group with the indicated generator images in
+Lemma~\ref{aff}. For a word $w$ write $e$ for its total exponent,
+counting both letters. Then
+\[
+ u=w(\sigma,\tau)\sigma^{-e}\in H_{j-1}.
+\]
+Indeed $\tau\sigma^{-1}=h\sigma h^{-1}\sigma^{-1}\in H_{j-1}$
+and $\sigma$ normalizes that group. The affine image of $w$ is
+$(f(u),F_0^e)$, by equivariance and the group law. On our block
+$u_i$ is the evaluation of $w(A,B)$ multiplied by
+$(\delta^{-1}\sigma_i)^{-e}$. For $(g,z)\in\widetilde\Gamma$ put
+\[
+    R(g,z)=\big(\operatorname{ev}_i(g)(\delta^{-1}\sigma_i)^{-z}\big)_{i\ \text{in block } j}.
+\]
+The congruences ensure that the powers are continuous in $z\in\Z_p$.
+On words this tuple is the projection of $u$, so by closedness
+it always lies in the projected image of $H_{j-1}$. Write $\bar f$
+for the induced map there. The continuous map
+$(g,z)\mapsto(\bar f(R(g,z)),F_0^z)$ is a homomorphism since it is
+one on the dense subgroup of words.
+
+The kernel of $\widetilde\Gamma\to\Gamma$ is central. The affine
+image has trivial center. In fact any central element has form
+$(t,F_0^z)$, $z\in\Z_p$. Commuting with the first generator forces
+$t=0$ and commuting with the second gives $F_0^zv=v$.
+If $z\ne0$ then the closed subgroup generated by $z$ contains a
+power $p^n$, contradicting $F_0^{p^n}v\ne v$. Thus the map descends
+to $\Gamma$, in contradiction with Lemma~\ref{aff}.
+\end{proof}
+\section{The residual images away from a chosen prime}
+We use Dickson's classification of subgroups of $\PGL_2$ over a
+prime field, in the form recalled in \cite[\S2]{Serre}. For
+$q\ge5$ prime, a subgroup of $\PGL_2(\F_q)$ either contains
+$\PSL_2(\F_q)$, lies in a Borel or a Cartan normalizer, or has
+order at most $60$. In a Borel the unipotent subgroup is a
+$q$-group with abelian quotient. In a Cartan normalizer the Cartan
+is abelian of index at most two. The groups for $q=2,3$ have
+order at most $60$.
+
+\begin{lemma}\label{away}
+Let $p$ be a prime. Suppose $J$ is a closed subgroup of a product
+of groups $\GL_2(\Z_q)$ with $q\ne p$ and $\sigma$ normalizes
+$J$ coordinatewise. Let $W$ be a finite elementary abelian $p$-group
+or a finite-dimensional $\Q_p$-space with operator $F_0$ for which
+$F_0^{60!}-1$ is invertible. Then every continuous additive map
+$f:J\to W$ intertwining conjugation by $\sigma$ with $F_0$ vanishes.
+\end{lemma}
+\begin{proof}
+Reduce every coordinate modulo $q$. The joint kernel is a closed
+subgroup of a product of pro-$q$ groups with $q\ne p$. All its
+finite quotients have order prime to $p$, by factoring through
+finite projections. Its image under $f$ is a compact pro-$p$
+group and therefore zero. On the joint residual image, any tuple
+of scalar matrices is fixed by conjugation, so its image is zero
+as well. Thus $f$ descends to the projective image $J'$.
+
+Write $D_i$ for the group generated in the $i$-th projective
+coordinate by $J'_i$ and $\sigma_i$, so $J'_i$ is normal in
+$D_i$. Put $b_0=60!$. For $n\in J'$ consider
+$[\sigma^{b_0},[\sigma^{b_0},n]]$, with
+$[s,t]=sts^{-1}t^{-1}$. On bounded-order and Cartan-normalizer
+coordinates this is trivial. On Borel coordinates it lies in the
+unipotent group. On the remaining coordinates, where
+$D_i$ contains $\PSL_2(\F_q)$, it lies in this simple group.
+
+Let $J''$ be the intersection of $J'$ with the indicated product
+of trivial, unipotent and simple groups. It is closed and normal in
+the group generated by $J'$ and $\sigma$. On each simple coordinate
+its projection is either trivial or the entire simple group by
+normality. Its joint projection to all such coordinates is
+topologically perfect. Indeed, on each finite subproduct a subdirect
+product of nonabelian simple groups is a product of diagonal copies
+by Goursat's lemma and induction. The kernel of the joint projection
+has only prime-to-$p$ finite quotients. It follows that $f$ kills
+$J''$. Thus $(F_0^{b_0}-1)^2 f(n)=0$, as desired.
+\end{proof}
+
+\section{Uniform separation of the Frobenius eigenvalues}
+Let $K/k$ be any finite extension, and let $A/K$ be an abelian
+variety. Write
+\[
+ K_0=K(A_{\tor}),\qquad L_0=K_0 U(F),\qquad H=\Gal(L_0/K_0),
+\]
+\[
+ H_1=\Gal(L_0/K_0 F),\quad H_2=\Gal(L_0/K_0 F^{\rm ab}),
+ \quad N=\Gal(L_0/K_0 F^{\rm ab}F^{\rm Kum}).
+\]
+The extension $L_0/K$ is Galois because $F^{\rm ab}$, $F^{\rm Kum}$ and the collection of all
+elliptic curves over $F$ are stable under $\Gal(\overline{k}/K)$.
+On $\Gal(L_0/KF)$ we have all the individual elliptic torsion
+representations. Their joint restriction to $N$ is faithful.
+All equivariance in the following proposition refers to
+$\Gal(L_0/K)$ acting by conjugation on $H$ and in the usual way
+on the target. Write $T_p A$ for the Tate module and $V_p A$
+for $T_p A\otimes_{\Z_p}\Q_p$.
+
+\begin{proposition}\label{vanish}
+There are no nonzero continuous equivariant homomorphisms
+$H\to V_p A$ for any prime $p$, or $H\to A[p]$ for all sufficiently
+large primes $p$.
+\end{proposition}
+\begin{proof}
+\smallskip\noindent\emph{Choosing a lift that fixes $F$.}
+Choose a place of $K$ of good reduction for $A$, of residue
+cardinality $q_0$ and residue characteristic $r>3$, above one of
+the places in Theorem~\ref{main}. We take $r\ne p$.
+For the large-$p$ assertion fix the place once and omit $p=r$.
+Fix a prolongation to $\overline{k}$. The residue degree of $KF/K$
+is finite. In fact for each finite subextension $F'/k$ of $F$,
+the residue field of $KF'$ has degree over that of $F'$ bounded
+by $[K:k]$. These residue fields form a directed family of
+bounded degree over the residue field of $k$.
+
+Write $b$ for the residue degree of $KF/K$. In the decomposition
+group over $K$ choose $\gamma$ fixing $KF$ and inducing the $q_0^b$-power
+map on the algebraic residue field. Such lifts exist over every
+finite subextension by local Galois theory, as its residue degree
+divides $b$. The corresponding nonempty closed subsets of the
+compact decomposition group have the finite intersection property.
+For $h=2\cdot 12!$ or any positive multiple thereof, put
+$\sigma=\gamma^h$, $d=bh$, $Q=q_0^d$ and $F_0=\rho_A(\sigma)$.
+
+Every $E/F$ descends to a finite extension of $K$ in $KF$ after
+base change. The lift $\gamma$ fixes that field. At the chosen
+place a short Weierstrass equation $y^2=x^3+ux+v$ acquires good or
+split multiplicative reduction over a local extension of degree
+at most $12$. Indeed write $\Delta=-16(4u^3+27v^2)$.
+For integral $j$, $u^3/\Delta$ and $v^2/\Delta$ are integral.
+Scaling the equation by $\Delta^{1/12}$ gives good reduction.
+For nonintegral $j$ the valuations satisfy
+$3v_r(u)=2v_r(v)<v_r(\Delta)$, where $v_r$ denotes a chosen local
+valuation. Scaling by $u^{1/4}$ gives nodal reduction and at most
+an unramified quadratic extension splits the node.
+The power $12!$ kills the permutation on embeddings of each of
+these local extensions. Thus $\sigma$ acts there as a lift of the
+appropriate residue Frobenius power. Indeed fixing the local
+extension pointwise forces its residue degree over the chosen
+completion of $K$ to divide $d$, and the residue action is the
+$Q$-power map.
+
+Use the covariant Tate module, dual to the cohomological
+representation in \cite[Thm.~19 and Example~26]{Dok}. In the
+split multiplicative case Tate uniformization gives
+$0\to\Q_p(1)\to V_p E\to\Q_p\to0$, so arithmetic Frobenius
+has eigenvalues $Q,1$. Together with the good reduction case this
+shows that on each $T_pE$ the characteristic polynomial of $\sigma$ is $X^2-tX+Q$ with
+\[
+ t\in \mathcal T_Q=\{u\in\Z: |u|\le 2\sqrt Q\}\cup\{1+Q\}.
+\]
+All traces lie in this one finite list even though no common finite
+field of semistable reduction has been chosen. On a matrix algebra
+the conjugation action therefore satisfies
+\[
+ P_t^*(X)=(X-1)\big(X^2-(t^2/Q-2)X+1\big).
+\]
+Indeed this is the characteristic polynomial on the trace-zero
+space, and scalars are fixed. The assertion over $\Q_p$ gives
+the integral identity on matrices over $\Z_p$ since $p\nmid Q$.
+The roots have complex absolute values in $\{1,Q,Q^{-1}\}$,
+whereas the eigenvalues on $V_pA$ have absolute value $\sqrt Q$
+by the Weil bounds. Thus for $\mathcal P=\prod_{t\in\mathcal T_Q}P_t^*$
+both $\mathcal P(F_0)$ and $F_0^{60!}-1$ are invertible over
+$\Q_p$. With $d$ fixed the same holds modulo all sufficiently
+large $p$ by the nonzero resultants with the integral Frobenius
+polynomial of $A$ after clearing denominators.
+
+\smallskip\noindent\emph{Restriction to the elliptic part.}
+It suffices to show that the given equivariant map vanishes on $N$.
+Indeed $H_2/N$ embeds in $\Gal(F^{\rm Kum}/F(\mu_\infty))$,
+an abelian group since every radical is acted on by multiplication
+by a root of unity. Here $F^{\rm ab}$ contains all roots of unity.
+As $\sigma$ fixes $F$, its conjugation raises these multipliers
+to its cyclotomic power. To see this, the ratio $g(x)/x$ for
+$g\in H_2$ and $x^m\in F^\times$ is unchanged if $x$ is replaced
+by another root. Evaluate the ratio at $\sigma^{-1}x$ and apply
+$\sigma$. A continuous additive map to either target sees only
+the $p$-component of this power, which equals $Q$ since $p\ne r$.
+Thus its image is killed by $F_0-Q$, invertible by the same weight
+and resultant argument as above.
+
+Next $H_1/H_2$ embeds by restriction in $\Gal(F^{\rm ab}/F)$,
+on which conjugation by $\sigma$ is trivial since $\sigma$ fixes
+$F$. Similarly $H/H_1$ embeds in $\Gal(F/k)$ and $\sigma$ acts
+trivially there. Descending to $H_1/H_2$ and then to $H/H_1$,
+we obtain zero each time because $F_0-1$ is invertible.
+
+
+\smallskip\noindent\emph{Removing the other primes.}
+The kernel in $N$ of projection to every elliptic $p$-adic
+coordinate embeds into the product at primes other than $p$.
+Lemma~\ref{away} shows that our map kills this kernel.
+Consequently it factors continuously through the closed image
+$H_p$ of $N$ in the product of the $\GL_2(\Z_p)$.
+
+\smallskip\noindent\emph{Characteristic zero.}
+For fixed $p$ increase $h$ (and thus $d$) before the preceding argument by a
+factor divisible by twice the exponents of
+$\GL_2(\Z/p^4\Z)$ and $\GL_{2\dim A}(\Z/p^4\Z)$.
+Then the elliptic matrices and the target are $1$ modulo $p^4$
+and $\delta=q_0^{d/2}\equiv1\bmod p^4$. The normalized half-traces
+are $a=t/(2\delta)$, so $P_a=P_t^*$. Proposition~\ref{block}
+applied to $H_p$ gives vanishing.
+
+\smallskip\noindent\emph{Large residual characteristic.}
+Now take the original fixed $d$. A continuous map $H_p\to A[p]$
+factors through finitely many coordinates at finite levels.
+The successive kernels above level one embed, grade by grade,
+in direct sums of matrix algebras by $1+p^j Z\mapsto Z\bmod p$.
+Their conjugation actions are killed by $\mathcal P$, so
+descending from the deepest grade shows that the map factors
+through the residual image.
+
+For completeness add the finitely many residual coordinates
+one at a time. Each successive kernel is identified with a
+subgroup $C\le\GL_2(\F_p)$ normalized by the corresponding
+$\sigma_i$. If $p\nmid\#C$, any additive map to $A[p]$ is zero.
+If $C$ has two distinct Sylow $p$-subgroups, they fix different
+lines and generate $\SL_2(\F_p)$ by the elementary upper and lower
+matrices in the basis of these lines. That group is perfect for
+$p\ge5$, and the determinant quotient is prime to $p$.
+Otherwise the unique Sylow $p$-subgroup is normalized by
+$\sigma_i$ and is identified by $1+Z\mapsto Z$ with a line in
+the conjugation representation. It is therefore killed by
+$\mathcal P$ as a module, and its index is prime to $p$.
+In every case the map vanishes on the kernel. Descending through
+the coordinates proves the result.
+\end{proof}
+\section{Saturation and the adelic consequence}
+
+\begin{lemma}\label{sat}
+For each finitely generated subgroup of $A(K)$, the saturation of
+its image in $A(L_0)_{\rm tf}$ is finitely generated.
+\end{lemma}
+\begin{proof}
+Write $P_1,\ldots,P_t\in A(K)$ for a basis of the image modulo
+torsion, lifted to rational points. We may suppose $t>0$.
+The assertion for $K_0$ follows from Larsen's theorem
+\cite[Thm.~3.1]{Larsen}, since finitely many elements of a free
+abelian group use finitely many basis vectors. Thus one integer
+$c>0$ sends that saturation over $K_0$ into the lattice generated by
+the $P_i$ modulo torsion.
+
+If a combination $P=\sum a_iP_i$ is divisible by $p^n$ modulo
+torsion in $A(L_0)$, it is actually divisible there, since $K_0$
+contains the full divisible torsion group.
+For $[p^n]Q=P$, the map
+\[
+    \Gal(\overline{k}/K_0)\longrightarrow A[p^n],
+         \qquad g\longmapsto gQ-Q
+\]
+is a homomorphism, independent of the chosen division point and
+equivariant under $\Gal(\overline{k}/K)$. The latter follows because
+$P$ is $K$-rational and $g$ fixes torsion. It factors through $H$
+when $Q$ is defined over $L_0$, and vanishes exactly when $Q$ is
+defined over $K_0$.
+
+For $n=1$ and all sufficiently large $p\nmid c$,
+Proposition~\ref{vanish} forces $Q$ to be defined over $K_0$.
+It follows that all $a_i$ are divisible by $p$, so these primes
+cannot occur in reduced denominators in the saturation.
+
+For a fixed $p$, suppose instead that the $p$-primary denominators
+are unbounded. Clearing prime-to-$p$ factors and multiplying down
+from higher powers gives, for every $n$, a vector modulo $p^n$ with
+at least one unit coordinate whose combination is divisible by
+$p^n$ in $A(L_0)$. The inverse images of the sets of such vectors
+in $\Z_p^t$ are nested nonempty compact sets. Choose an element
+in their intersection. The homomorphisms just displayed, using
+integer lifts of this vector at each level, are compatible under
+multiplication by $p$, since changing a lift adds $p^n$ times a
+$K$-rational point. They give a continuous equivariant map
+$H\to T_p A$. Its composite into $V_p A$ vanishes by
+Proposition~\ref{vanish}. Thus for each $n$ the corresponding
+combination is divisible over $K_0$. The saturation bound there
+forces $p^n\mid ca_i$ for each lifted coefficient, impossible
+for $n>v_p(c)$. This bounds every remaining denominator.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Given a finite list of points of $A(D)$, take a number field
+$K\subseteq D$ containing $k$ over which the variety and the points
+are defined. Use $K_0,L_0$ as above. If $Q\in A(D)$ belongs modulo
+torsion to the rational span of the list, some multiple of $Q$
+lies in $A(K)$ after killing a torsion error. For
+$g\in\Gal(LL_0/L_0)$ the difference $gQ-Q$ is torsion, so the map
+$g\mapsto gQ-Q$ is a homomorphism because $A_{\tor}\subset A(L_0)$.
+The source has exponent dividing the exponent $e$ of
+$\Gal(L/U(F))$. Thus $eQ$ is defined over $L_0$.
+Lemma~\ref{sat} bounds all denominators in the chosen rational span,
+with only the additional factor $e$.
+
+Finally $A(D)_{\rm tf}$ is countable. Enumerate it and intersect
+it with the rational spans of the successive initial segments.
+The resulting groups are finitely generated and torsion-free.
+Each is pure in the next, so each successive quotient is also free
+of finite rank. Splitting successively gives the result.
+\end{proof}
+
+To justify the infinite rank assertion of Section~1, write
+$E:y^2=f(x)$ for a monic separable cubic over $k$.
+Choose an integral $x$ at which a fresh prime divides $f(x)$
+to order one, avoiding primes above $2$, coefficient denominators,
+the discriminant and previous square classes. Such primes exist by
+the elementary argument of Schur applied to the integral polynomial
+obtained by clearing denominators in $\operatorname{Norm}_{k/\Q} f(X)$.
+Indeed a nonconstant integral polynomial $g$ with $g(a)=c\ne0$
+cannot have all prime factors of its nonzero values in a finite
+list of product $M$, since $g(a+cMt)/c$ is integral,
+$1\bmod M$ and unbounded. A simple root modulo the chosen prime
+lifts to a value of valuation exactly one by avoiding one lift
+modulo its square. There are infinitely many choices in the
+resulting progression. Only finitely many give torsion points of
+degree at most two over $k$, by Northcott and comparison of canonical
+and naive heights. The resulting points are defined over quadratic
+fields in $\cT(k)$ because any $k(\sqrt u)$ is contained in the $2$-torsion field of
+$y^2=x(x^2-u)$. The points have distinct quadratic characters
+under the Galois action and are therefore independent modulo torsion,
+by character projections on each finite compositum.
+
+\begin{corollary}\label{kummer}
+For $A/K$ as in Lemma~\ref{sat}, let $P\in A(K)$ generate a
+Zariski-dense subgroup. Put $g=\dim A$. There is a constant $c_P>0$
+such that for every $n\ge1$ and $[n]Q=P$,
+\[
+                    [L_0(Q):L_0]\ge c_P n^{2g}.
+\]
+Equivalently the adelic translation image over $L_0$ is open.
+\end{corollary}
+\begin{proof}
+We spell out the adaptation of \cite[Prop.~A.9]{BHP}. Put
+$\mathcal O=\End_K(A)$ and let $m$ clear the saturation modulo
+torsion of $\mathcal OP$ over $L_0$ by Lemma~\ref{sat}.
+The translation image $Z_n\subset A[n]$ over $L_0$ is stable
+under the absolute Galois group of $K$, as $L_0/K$ is Galois and
+$P$ is rational. Its order is $[L_0(Q):L_0]$. The quotients $A/Z_n$
+fall into finitely many $K$-isomorphism classes by Faltings's
+isogeny finiteness theorem \cite{Fal}. Choose return isogenies to $A$ of
+degrees bounded by $B$. Their composites $\eta$ with the quotient
+maps have kernel of order at most $B\#Z_n$. Since $\eta Q$ is
+$L_0$-rational, $m\eta Q$ equals $\eta'P$ modulo torsion for some
+$\eta'\in\mathcal O$. Hence $(m\eta-n\eta')P$ is torsion. Density
+gives $m\eta=n\eta'$ on $A$. Therefore $\eta(A[n])\subset A[m]$,
+so $n^{2g}\le B\# Z_n\,m^{2g}$. The bound on the finite indices
+gives finite index in the inverse limit by compactness.
+\end{proof}
+
+In particular the full division field of $P$ over $K_0$ has finite
+intersection degree with $L_0$ over $K_0$. At level $n$ this follows
+by dividing the degree over $K_0$, at most $n^{2g}$, by the degree
+over $L_0$, and the resulting bound is uniform in $n$. The division
+fields are directed under divisibility.
+
+\begin{corollary}\label{several}
+Theorem~\ref{main} holds with $U(F)$ replaced by
+$U(F_1)\cdots U(F_s)$ for any finite list of Galois extensions
+$F_i/k$ satisfying its residue hypothesis separately.
+Their sets of places need not intersect.
+\end{corollary}
+\begin{proof}
+Use $L_0=K_0 U(F_1)\cdots U(F_s)$ and filter $H$ by the subgroups
+fixing successively more factors. Each subgroup is normal over $K$.
+For the step adjoining $U(F_i)$, restrict the given map to the
+subgroup fixing the preceding factors, having already shown it
+vanishes on the subgroup fixing this factor as well. The induced
+map is defined on a closed subgroup of $\Gal(K_0 U(F_i)/K_0)$
+stable under conjugation over $K$. The proof of
+Proposition~\ref{vanish} works verbatim on such a subgroup,
+intersecting it with $H_1,H_2,N$ there. The lift for this step need
+only fix $F_i$. There are finitely many exceptional residual
+primes in total. The proofs of Lemma~\ref{sat} and
+Theorem~\ref{main} now apply unchanged.
+\end{proof}
+
+\begin{corollary}\label{allkummer}
+In Theorem~\ref{main} or Corollary~\ref{several}, let
+$P\in A(D)$ generate a Zariski-dense subgroup. Then the adelic
+Kummer image of $P$ over $D(A_{\tor})$ is open. In particular for
+$[n]Q=P$ there is a positive constant $c$, independent of $n$, with
+\[
+             [D(Q):D]\ge [D(A_{\tor},Q):D(A_{\tor})]
+                       \ge c n^{2\dim A}.
+\]
+\end{corollary}
+\begin{proof}
+Descend $A,P$ to a number field $K\subseteq D$ containing $k$.
+Use $L_0$ for the corresponding compositum as above.
+Corollary~\ref{kummer} also applies in the finite-product setting,
+since it uses only Lemma~\ref{sat} and normality of $L_0/K$.
+Let $Z$ be the open translation image over $L_0$.
+If $e$ is the exponent of the top extension, then every element
+of the absolute Galois group of $L_0$ has $e$th power fixing
+$LL_0$. Since the action on torsion is trivial over $L_0$,
+the image over $LL_0$ contains $eZ$, still open in the product of
+the Tate modules. The image over $D(A_{\tor})$ contains it as well.
+Projection to level $n$ gives the asserted bound.
+\end{proof}
+
+\subsection*{Why an unrestricted base is impossible}
+The condition on $F$ cannot simply be removed from the assertion
+about $U(F)$. Take $E/\Q$ given by $y^2=x^3-2$, with
+$P=(3,5)$ of infinite order by Nagell--Lutz, and set
+$F=\Q(E_{\tor})$. For every $n$ the Galois action over $F$ on
+the set of $n$-division points of $P$ is by translations in
+$E[n]$. All these points therefore lie in $F^{\rm ab}$. The
+nonzero class of $P$ in $E(F^{\rm ab})_{\rm tf}$ is divisible
+by every positive integer, which is impossible in a free abelian
+group. Here $F$ contains all roots of unity, so its residue degree
+is infinite at every finite place. This example uses the abelian
+extension in $U(F)$.
+
+\section{A finitely generated ground field}
+The following extension uses the fixed-variety theorem over finitely
+generated fields recorded by Im and Larsen \cite[Prop.~2.3]{IL}.
+We retain the definitions of $U(F)$ and $\cT(F)$.
+
+\begin{theorem}\label{fg}
+Let $k$ be finitely generated over a number field $k_*$.
+Let $B/k_*$ be a Galois algebraic extension of finite residue
+degree at infinitely many finite places. Suppose $F/k$ is Galois,
+$kB\subseteq F$ and $\Gal(F/kB)$ has finite exponent $b_1$.
+If $L/U(F)$ is Galois of finite exponent, $k\subseteq D\subseteq L$
+and $A/D$ is an abelian variety, then $A(D)_{\rm tf}$ is free.
+In particular one can take $k=\Q(t_1,\ldots,t_r)$ and $F=k^{(d)}$
+with $B=k_*=\Q$.
+\end{theorem}
+\begin{proof}
+We explain how to supply the required Frobenius actions. Given a
+finite extension $K/k$ and $A/K$, choose a transcendence basis $T$
+of $K/k_*$. After localizing $\mathcal O_{k_*}[T]$ at a nonzero
+polynomial $g$, its normalization in $K$ is finite \'etale and $A$
+extends to an abelian scheme on this normalization. This follows
+by spreading out, shrinking to the \'etale locus in characteristic
+zero and removing the closed image of the remaining bad locus
+under the finite normalization map.
+
+Choose an integral tuple $T_0$ with $g(T_0)\ne0$. Select one of
+the permitted places $v$ of $k_*$ away from this value, of residue
+characteristic $r>3$ distinct from the target prime. Lift $T_0$
+modulo $v$ to a tuple in the valuation ring of the completion
+$k_{*,v}$ algebraically independent over $k_*$. This is possible
+successively because each residue ball is uncountable and the
+algebraic closure of a countable field is countable. The resulting
+embedding of $k_*(T)$ extends to $K$ inside an algebraic closure
+of $k_{*,v}$. Put $R=k_{*,v}K$, a finite extension of $k_{*,v}$.
+The normalization maps into its valuation ring by integrality,
+so $A$ has good reduction over $R$.
+
+Extend the embedding to $\bar k$. The action of $G_R$ restricts
+to $G_K$ because the elements algebraic over $K$ are preserved.
+The residue degree $b$ of $RB/R$ is finite by the same bounded
+degree argument as in Proposition~\ref{vanish}. Take a lift
+$\gamma\in G_R$ fixing $RB$ and acting by the $b$th power of
+arithmetic Frobenius on the residue field. Then $\gamma^{b_1}$
+fixes $F$. Every auxiliary elliptic curve is defined over a finite
+extension of $R$ generated by finitely many coefficients in $F$,
+which this element fixes. The argument of Proposition~\ref{vanish}
+now applies with $q_0$ the residue cardinality of $R$,
+$\sigma=\gamma^{b_1h}$ and $Q=q_0^{bb_1h}$. Again the embedding
+and place are fixed for the large residual primes.
+
+In the saturation proof use \cite[Prop.~2.3]{IL} in place of the
+number-field theorem. A finite list of points and the variety descend
+to a finite extension $K/k$ inside $D$. The rest of the proof of
+Theorem~\ref{main}, including countability, is unchanged.
+\end{proof}
+
+For an elliptic curve $E/k$ the displayed group structure over
+$\cT(k)$ in Section~1 also holds here. The finitely generated field
+$k$ is Hilbertian. For $E:y^2=f(x)$ with $f$ a separable cubic,
+Hilbert irreducibility applied simultaneously to $Y^2-u f(X)$
+for representatives $u$ of the subgroup of square classes already
+generated gives an $x$ producing a new independent square class.
+All these polynomials are irreducible over $k(X)$ by the odd
+degree of $f$. Only finitely many of the resulting points in
+$E(k^{(2)})$ can be torsion by \cite[Prop.~2.2]{IL}.
+Character projections again give independence modulo torsion.
+
+\section*{Proof status}
+The accompanying Lean source verifies algebra identities for the
+pair, the adjoint annihilator, the two grade-generation arguments
+and the lifting step under explicit hypotheses. It also checks
+abstract forms of the two restriction steps, the central-kernel
+argument, the affine obstruction given an equivariant linear map,
+and parts of the division and saturation arguments.
+The passage from groups to grades, the analytic linearization,
+the arithmetic inputs and the freeness and Kummer conclusions
+are written proofs subject to review. The rank assertion concerns
+an infinite algebraic field. It leaves the question of an absolute
+bound for ranks over $\Q$ open.
+
+\newpage
+
+\par\smallskip\noindent For $p=2,3,5,7,11$ and $a=1+cp^3$ with $c=-1,0,1$, the script
+\texttt{grades.py} computes modulo $(p^9,s^9)$ and reads eight
+coefficients each of $X,Y,D$. It checks 960 basis associativity
+cases and 120 adjoint cubic evaluations. The fourth grade has
+rank 24 in each truncation tested.
+The \href{https://github.com/tommac/elliptic-torsion-freeness/tree/8615b8c55cbb3d1fe961e327ee8df524591456a3}{verification repository}
+contains the replay scripts and Lean sources at commit
+\texttt{8615b8c55cbb}.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{AT} T. Asayama and Y. Taguchi,
+\href{https://arxiv.org/abs/2408.03495}{\emph{Mordell--Weil groups over large algebraic extensions of fields of characteristic zero}}, arXiv:2408.03495.
+\bibitem{BHP} M. Bays, B. Hart and A. Pillay,
+\href{https://arxiv.org/abs/1403.4883}{\emph{Universal covers of commutative finite Morley rank groups}}, Appendix A, arXiv:1403.4883.
+\bibitem{CD} S. Checcoli and G. A. Dill,
+\href{https://arxiv.org/abs/2306.12138}{\emph{On a Galois property of fields generated by the torsion of an abelian variety}}, arXiv:2306.12138.
+\bibitem{Dok} V. Dokchitser, notes by S. Anni,
+\href{https://arxiv.org/abs/1410.1039}{\emph{$\ell$-adic representations and their associated invariants}}, arXiv:1410.1039.
+\bibitem{Fal} G. Faltings, \href{https://doi.org/10.1007/BF01388432}{Endlichkeitssätze für abelsche Varietäten über Zahlkörpern}, Invent. Math. \textbf{73} (1983), 349--366, with correction in \textbf{75} (1984), 381.
+\bibitem{IL} B.-H. Im and M. Larsen,
+\href{https://arxiv.org/abs/2510.00750v2}{\emph{Elliptic curves and finitely generated Galois groups}}, arXiv:2510.00750v2. The PDF is titled \textit{Virtual freeness for abelian varieties over boundedly generated fields}.
+\bibitem{Larsen} M. Larsen, \href{https://arxiv.org/abs/math/0503378}{\emph{A Mordell--Weil theorem for abelian varieties over fields generated by torsion points}}, arXiv:math/0503378.
+\bibitem{LS} D. Lombardo and T. Szamuely,
+\href{https://arxiv.org/abs/2512.18759v3}{\emph{Cohomology of varieties over the maximal Kummer extension of a number field}}, arXiv:2512.18759v3.
+\bibitem{OT} Y. Ozeki and Y. Taguchi,
+\href{https://arxiv.org/abs/2005.13721}{\emph{A note on highly Kummer-faithful fields}}, arXiv:2005.13721.
+\bibitem{Pink} R. Pink, \href{https://www.numdam.org/item/CM_1993__88_3_251_0/}{\emph{Classification of pro-$p$ subgroups of $\SL_2$ over a $p$-adic ring, where $p$ is an odd prime}}, Compositio Math. \textbf{88} (1993), 251--264.
+\bibitem{Serre} J.-P. Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques}, Invent. Math. \textbf{15} (1971/72), 259--331. \href{https://doi.org/10.1007/BF01405086}{doi:10.1007/BF01405086}.
+\end{thebibliography}
+\end{document}
