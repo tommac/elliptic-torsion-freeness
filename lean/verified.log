@@ -1,0 +1,74 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+✔ [2115/2124] Built PairGrade (1.3s)
+✔ [2117/2124] Built PairLift (1.2s)
+✔ [2119/2124] Built PairOdd (1.3s)
+✔ [2121/2124] Built PairAlgebra (1.9s)
+✔ [2123/2124] Built Separation (1.8s)
+Build completed successfully (2124 jobs).
+'PairAlgebra.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairAlgebra.polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairAlgebra.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairAlgebra.assoc' depends on axioms: [propext, Quot.sound]
+'PairAlgebra.conjugate' depends on axioms: [propext, Quot.sound]
+'PairAlgebra.norm_eq' depends on axioms: [propext, Quot.sound]
+'PairAlgebra.norm_generators' depends on axioms: [propext, Quot.sound]
+'PairAlgebra.brackets' depends on axioms: [propext, Quot.sound]
+'PairAlgebra.operators' depends on axioms: [propext, Quot.sound]
+'PairAlgebra.formula' depends on axioms: [propext, Quot.sound]
+'PairAlgebra.kill' depends on axioms: [propext, Quot.sound]
+'PairGrade.shift_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairGrade.lift_monomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairGrade.grade_monomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairGrade.cutoff_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairGrade.cutoff_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairGrade.full_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairGrade.grade_four_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairOdd.shift_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairOdd.grade_monomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairOdd.cutoff_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairOdd.cutoff_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairOdd.grade_two_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairLift.all_full' depends on axioms: [propext]
+'PairLift.corrections' depends on axioms: [propext]
+'PairLift.contains_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.delta' depends on axioms: [propext]
+'Separation.difference' depends on axioms: [propext]
+'Separation.delta_kernel' depends on axioms: [propext]
+'Separation.step' depends on axioms: [propext]
+'Separation.two_layers' depends on axioms: [propext]
+'Separation.restrictions' depends on axioms: [propext]
+'Separation.abelian_stage' depends on axioms: [propext, Quot.sound]
+'Separation.tower' depends on axioms: [propext, Quot.sound]
+'Separation.last_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.block_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.around' does not depend on any axioms
+'Separation.around_fixed' depends on axioms: [propext]
+'Separation.around_unique' depends on axioms: [propext]
+'Separation.affine_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.affine_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.central_fixed' depends on axioms: [propext]
+'Separation.padic_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.central_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.affine_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.cubic' does not depend on any axioms
+'Separation.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.affine_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.shift' does not depend on any axioms
+'Separation.shift_torsion' depends on axioms: [propext]
+'Separation.shift_add' depends on axioms: [propext]
+'Separation.shift_choice' depends on axioms: [propext]
+'Separation.shift_equivariant' depends on axioms: [propext]
+'Separation.exponent_descent' depends on axioms: [propext]
+'Separation.primitive_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.saturation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay of PairAlgebra
+replaying PairAlgebra
+Kernel replay of PairGrade
+replaying PairGrade
+Kernel replay of PairOdd
+replaying PairOdd
+Kernel replay of PairLift
+replaying PairLift
+Kernel replay of Separation
+replaying Separation
+Build, axiom report and kernel replay completed.

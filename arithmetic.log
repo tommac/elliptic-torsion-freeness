@@ -1,0 +1,19 @@
+Eight coefficients on each of X,Y,D. Word arithmetic modulo p^9 and s^9.
+Ranks below refer to the tested families of words only.
+p  c in a=1+c*p^3   grade 2  X,Y projection   lifts   grade 4 with brackets
+ 2       -1                17              16      17                 24
+ 2        0                17              16      17                 24
+ 2        1                17              16      17                 24
+ 3       -1                24              16      24                 24
+ 3        0                24              16      24                 24
+ 3        1                24              16      24                 24
+ 5       -1                24              16      24                 24
+ 5        0                24              16      24                 24
+ 5        1                24              16      24                 24
+ 7       -1                24              16      24                 24
+ 7        0                24              16      24                 24
+ 7        1                24              16      24                 24
+11       -1                24              16      24                 24
+11        0                24              16      24                 24
+11        1                24              16      24                 24
+PASS: 15 parameter pairs, 960 basis associativity checks, 120 adjoint cubic checks, rank 24 in every grade 4 test.

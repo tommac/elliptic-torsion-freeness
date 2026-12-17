@@ -1,0 +1,11 @@
+{
+  "lean": [
+    "lean"
+  ],
+  "checks": [
+    {
+      "run": "grades.py",
+      "timeout_seconds": 60
+    }
+  ]
+}
